@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Can an AI agent get a buyer to Thomas Prommer?</title>
+<style>
+body{font:17px/1.5 Arial,Helvetica,sans-serif;color:#161616;background:#fff;margin:0}main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:32px;line-height:1.15;margin:0 0 12px}h2{font-size:21px;margin:44px 0 8px}p{margin:0 0 12px;max-width:68ch}.s{color:#5c5c5c;font-size:15px}
+.score{font-size:21px;font-weight:700;margin:20px 0 4px}.bar{margin:16px 0 0}button{font:inherit;font-size:15px;padding:9px 14px;border:1px solid #161616;background:#fff;color:#161616;cursor:pointer}button[aria-pressed=true]{background:#161616;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+.j{border-top:1px solid #cfcfcf;padding:18px 0}.j:last-child{border-bottom:1px solid #cfcfcf}.q{font-weight:700;font-size:18px}.t{margin:6px 0 0;padding:0;list-style:none}.t li{padding:2px 0}
+.v{font-weight:700}.no{color:#b3261e}.ok{color:#1b6e3c}a{color:#0b57d0;overflow-wrap:anywhere}
+pre{background:#f5f5f5;padding:14px;overflow:auto;font-size:13px;line-height:1.5;max-height:340px;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;border-bottom:1px solid #ddd;padding:7px 8px 7px 0;vertical-align:top}
+</style></head><body><main>
+<h1>Can an AI agent get a buyer to Thomas Prommer?</h1>
+<p>Founders and podcast bookers now ask an assistant before they open a site. This check walks prommer.net the way a simple AI reader does: open <a href="https://prommer.net/llms.txt">llms.txt</a>, pick the link that fits the request, read that page without JavaScript.</p>
+<p class="s">A 200 is not a pass. The page has to do the job the visitor came for.</p>
+<div class="score" id="score" aria-live="polite"></div><div class="s" id="when"></div>
+<div class="bar"><button id="b0" aria-pressed="true">Today</button> <button id="b1" aria-pressed="false">With the fixed llms.txt</button></div>
+<div id="list"></div>
+<h2>The fix: one file, no new pages</h2>
+<p>The right pages already exist, llms.txt just does not point to them. Each replacement below had to pass the same rules before it was suggested.</p>
+<p><button id="copy">Copy fixed llms.txt</button> <a href="llms-fixed.txt">Open file</a></p><pre id="fix"></pre>
+<h2>Every link in llms.txt</h2><table><thead><tr><th>Label</th><th>Link</th><th>Status</th></tr></thead><tbody id="links"></tbody></table>
+<h2>Limits</h2><p>Fixed rules, no language model, so two runs on the same site give the same answer. It does not prove what ChatGPT or Claude would do on a given day. It proves whether the path they are handed works.</p>
+<p class="s"><a href="https://github.com/ryanfahlepie-sudo/prommer-agent-path">Source</a> · <a href="report.json">Raw report</a> · runs once a day</p>
+</main><script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function link(u){const a=el('a','',u.replace('https://prommer.net',''));a.href=u;return a}
+function show(k){const R=D[k];$('b0').setAttribute('aria-pressed',k=='now');$('b1').setAttribute('aria-pressed',k=='after');
+$('score').textContent=R.filter(r=>r.ok).length+' of '+R.length+' requests reach a page that works';$('list').replaceChildren(...R.map(r=>{const d=el('div','j');d.append(el('div','q','“'+r.ask+'”'));const u=el('ul','t');
+const a=el('li');if(r.url){a.append('Picks “'+r.label+'” → ',link(r.url))}else a.textContent='Finds no link';const b=el('li');b.append(el('span','v '+(r.ok?'ok':'no'),r.ok?'Works: ':r.ok===null?'Unknown: ':'Fails: '),r.why);u.append(a,b);d.append(u);return d}))}
+$('when').textContent='Last checked '+D.checked;$('fix').textContent=D.patched;$('b0').onclick=()=>show('now');$('b1').onclick=()=>show('after');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(D.patched);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text below'}};
+D.links.forEach(l=>{const r=el('tr');r.append(el('td','',l.label));const c=el('td');c.append(link(l.url));r.append(c,el('td',l.status==200?'':'v no',l.status||'unreachable'));$('links').append(r)});show('now');
+</script></body></html>
